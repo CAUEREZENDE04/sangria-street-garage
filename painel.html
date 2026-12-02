@@ -100,6 +100,13 @@
                 <span data-disponibilidade-texto>Disponível</span>
               </button>
             </div>
+            <div class="perfil__presenca">
+              <span class="perfil__presenca-label">Ponto (online no Discord)</span>
+              <button class="perfil__toggle" type="button" data-ponto aria-pressed="false">
+                <span class="perfil__toggle-dot"></span>
+                <span data-ponto-texto>Fechado</span>
+              </button>
+            </div>
           </div>
 
           <dl class="perfil__stats">
@@ -116,6 +123,15 @@
               <dd data-stat-concluidos>0</dd>
             </div>
           </dl>
+
+          <div class="perfil__discord">
+            <label class="field">
+              <span>Seu Discord ID <em>(opcional, para receber avisos)</em></span>
+              <input type="text" data-discord-id maxlength="20" placeholder="ID numérico do usuário" />
+            </label>
+            <button class="btn btn--line" type="button" data-salvar-discord>Salvar Discord</button>
+            <p class="form__ok" data-discord-ok role="status" hidden>Discord ID salvo.</p>
+          </div>
 
           <div class="perfil__recentes">
             <h3>Últimos atendimentos</h3>

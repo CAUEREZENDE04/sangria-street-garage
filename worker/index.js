@@ -31,6 +31,7 @@ const SCHEMA = [
     mecanico_id INTEGER,
     aceito_em TEXT,
     design_id INTEGER,
+    cliente_discord_id TEXT,
     criado_em TEXT NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS idx_pedidos_criado ON pedidos (id DESC)`,
@@ -55,6 +56,9 @@ const SCHEMA = [
     perfil TEXT NOT NULL DEFAULT 'mecanico',
     ativo INTEGER NOT NULL DEFAULT 1,
     disponivel INTEGER NOT NULL DEFAULT 1,
+    discord_id TEXT,
+    online INTEGER NOT NULL DEFAULT 0,
+    online_desde TEXT,
     criado_em TEXT NOT NULL
   )`,
 ]
@@ -87,6 +91,39 @@ function normalizarTelefone(valor) {
 }
 
 const TELEFONE_PADRAO = '000-111'
+
+function normalizarDiscord(valor) {
+  const id = String(valor ?? '').trim()
+  if (!id) return null
+  return /^\d{17,20}$/.test(id) ? id : null
+}
+
+async function enviarDiscordDM(env, recipientId, content) {
+  if (!env.DISCORD_BOT_TOKEN || !recipientId) return
+  try {
+    const canal = await fetch('https://discord.com/api/v10/users/@me/channels', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bot ${env.DISCORD_BOT_TOKEN}`,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ recipient_id: recipientId }),
+    })
+    if (!canal.ok) return
+    const dados = await canal.json()
+    if (!dados?.id) return
+    await fetch(`https://discord.com/api/v10/channels/${dados.id}/messages`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bot ${env.DISCORD_BOT_TOKEN}`,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ content }),
+    })
+  } catch {
+    /* ignora falhas de notificação */
+  }
+}
 
 function campo(form, nome, rotulo, { min = 2, max = 160, obrigatorio = true } = {}) {
   const raw = form.get(nome)
@@ -130,6 +167,20 @@ async function ensureSchema(env) {
       }
       if (!pedidos.has('design_id')) {
         await env.DB.prepare('ALTER TABLE pedidos ADD COLUMN design_id INTEGER').run()
+      }
+      if (!pedidos.has('cliente_discord_id')) {
+        await env.DB.prepare('ALTER TABLE pedidos ADD COLUMN cliente_discord_id TEXT').run()
+      }
+
+      const mecanicos = await colunas(env, 'mecanicos')
+      if (!mecanicos.has('discord_id')) {
+        await env.DB.prepare('ALTER TABLE mecanicos ADD COLUMN discord_id TEXT').run()
+      }
+      if (!mecanicos.has('online')) {
+        await env.DB.prepare('ALTER TABLE mecanicos ADD COLUMN online INTEGER NOT NULL DEFAULT 0').run()
+      }
+      if (!mecanicos.has('online_desde')) {
+        await env.DB.prepare('ALTER TABLE mecanicos ADD COLUMN online_desde TEXT').run()
       }
 
       const designs = await colunas(env, 'designs')
@@ -245,7 +296,7 @@ async function sessionCookie(env, url, seconds, id) {
 }
 
 const USUARIO_SQL =
-  'SELECT id, nome, login, telefone, funcao, perfil, ativo, disponivel FROM mecanicos WHERE id = ?'
+  'SELECT id, nome, login, telefone, funcao, perfil, ativo, disponivel, discord_id, online, online_desde FROM mecanicos WHERE id = ?'
 
 async function getUser(request, env) {
   const token = readCookie(request, COOKIE)
@@ -276,6 +327,9 @@ function usuario(row) {
     perfil: row.perfil,
     ativo: Boolean(row.ativo),
     disponivel: Boolean(row.disponivel),
+    discord_id: row.discord_id || null,
+    online: Boolean(row.online),
+    online_desde: row.online_desde || null,
     aceitos: Number(row.aceitos || 0),
     concluidos: Number(row.concluidos || 0),
     em_andamento: Number(row.em_andamento || 0),
@@ -493,6 +547,7 @@ function privatePedido(row) {
     imagem: row.imagem_key ? `/api/midia/${row.imagem_key}` : null,
     mecanico_id: row.mecanico_id || null,
     mecanico: row.mecanico_nome || null,
+    cliente_discord_id: row.cliente_discord_id || null,
     aceito_em: row.aceito_em || null,
     design_id: row.design_id || null,
     design_titulo: row.design_titulo || null,
@@ -524,7 +579,7 @@ function mecanicoPublico(row) {
 
 const PEDIDO_PAINEL_SQL = `
   SELECT p.id, p.nome, p.contato, p.veiculo, p.horario, p.mensagem, p.imagem_key, p.status,
-         p.criado_em, p.mecanico_id, p.aceito_em, p.design_id,
+         p.criado_em, p.mecanico_id, p.aceito_em, p.design_id, p.cliente_discord_id,
          m.nome AS mecanico_nome, d.titulo AS design_titulo
   FROM pedidos p
   LEFT JOIN mecanicos m ON m.id = p.mecanico_id
@@ -532,6 +587,7 @@ const PEDIDO_PAINEL_SQL = `
 
 const MECANICO_PAINEL_SQL = `
   SELECT m.id, m.nome, m.login, m.telefone, m.funcao, m.perfil, m.ativo, m.disponivel,
+    m.discord_id, m.online, m.online_desde,
     (SELECT COUNT(*) FROM pedidos p WHERE p.mecanico_id = m.id) AS aceitos,
     (SELECT COUNT(*) FROM pedidos p WHERE p.mecanico_id = m.id AND p.status = 'concluido') AS concluidos,
     (SELECT COUNT(*) FROM pedidos p WHERE p.mecanico_id = m.id AND p.status = 'em_andamento') AS em_andamento
@@ -658,6 +714,7 @@ async function handleApi(request, env, url) {
         typeof mensagemRaw === 'string' ? mensagemRaw.trim().slice(0, 600) : ''
 
       const key = await saveImage(form.get('foto'), env, 'pedidos')
+      const clienteDiscord = normalizarDiscord(form.get('cliente_discord'))
 
       // Referência opcional a um design da galeria (botão "quero esse design").
       const designRaw = Number(form.get('design_id'))
@@ -670,14 +727,35 @@ async function handleApi(request, env, url) {
       }
 
       const criado = new Date().toISOString()
-      await env.DB.prepare(
-        `INSERT INTO pedidos (nome, contato, veiculo, horario, mensagem, imagem_key, status, design_id, criado_em)
-         VALUES (?, ?, ?, ?, ?, ?, 'novo', ?, ?)`,
+      const inserido = await env.DB.prepare(
+        `INSERT INTO pedidos (nome, contato, veiculo, horario, mensagem, imagem_key, status, design_id, cliente_discord_id, criado_em)
+         VALUES (?, ?, ?, ?, ?, ?, 'novo', ?, ?, ?)
+         RETURNING id`,
       )
-        .bind(nome, contato, veiculo, horario, mensagem, key, designId, criado)
-        .run()
+        .bind(nome, contato, veiculo, horario, mensagem, key, designId, clienteDiscord, criado)
+        .first()
+      const pedidoId = inserido?.id
 
-      return json({ ok: true }, 201)
+      if (env.DISCORD_WEBHOOK_PEDIDOS && pedidoId) {
+        const online = await env.DB.prepare(
+          "SELECT discord_id FROM mecanicos WHERE online = 1 AND ativo = 1",
+        ).all()
+        const mentions = (online.results || [])
+          .map((m) => (m.discord_id ? `<@${m.discord_id}>` : ''))
+          .filter(Boolean)
+          .join(' ')
+        const content =
+          `🆕 Novo pedido #${pedidoId}\n` +
+          `Cliente: ${nome}\nVeículo: ${veiculo}\nHorário: ${horario}\nContato: ${contato}` +
+          (mentions ? `\nOnline: ${mentions}` : '')
+        fetch(env.DISCORD_WEBHOOK_PEDIDOS, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ content }),
+        }).catch(() => {})
+      }
+
+      return json({ ok: true, id: pedidoId }, 201)
     }
 
     return json({ erro: 'Método não permitido.' }, 405)
@@ -689,6 +767,52 @@ async function handleApi(request, env, url) {
       'SELECT id, titulo, veiculo, descricao, autor, mecanico_id, imagem_key, criado_em FROM designs ORDER BY id DESC LIMIT 60',
     ).all()
     return json({ designs: (lista.results || []).map(design) })
+  }
+
+  /* --- integração com bot do Discord --- */
+  if (partes[1] === 'bot') {
+    const token = request.headers.get('x-bot-token') || ''
+    if (!env.BOT_API_TOKEN || !tempoIgual(token, env.BOT_API_TOKEN)) {
+      return json({ erro: 'Não autorizado.' }, 401)
+    }
+
+    if (partes[2] === 'mecanicos-online' && metodo === 'GET') {
+      const lista = await env.DB.prepare(
+        "SELECT id, nome, funcao, discord_id, online_desde FROM mecanicos WHERE online = 1 AND ativo = 1 ORDER BY nome COLLATE NOCASE",
+      ).all()
+      return json({ mecanicos: lista.results || [] })
+    }
+
+    if (partes[2] === 'pedidos' && partes.length === 3 && metodo === 'GET') {
+      const status = url.searchParams.get('status')
+      const since = url.searchParams.get('since')
+      const binds = []
+      let sql = PEDIDO_PAINEL_SQL + ' WHERE 1 = 1'
+      if (status) {
+        sql += ' AND p.status = ?'
+        binds.push(status)
+      }
+      if (since) {
+        sql += ' AND p.criado_em > ?'
+        binds.push(since)
+      }
+      sql += ' ORDER BY p.id DESC LIMIT 100'
+      const stmt = env.DB.prepare(sql)
+      const lista = binds.length ? await stmt.bind(...binds).all() : await stmt.all()
+      return json({ pedidos: (lista.results || []).map(privatePedido) })
+    }
+
+    if (partes[2] === 'pedidos' && partes.length === 4 && metodo === 'GET') {
+      const id = Number(partes[3])
+      if (!Number.isInteger(id)) throw new HttpError(400, 'Pedido inválido.')
+      const row = await env.DB.prepare(PEDIDO_PAINEL_SQL + ' WHERE p.id = ?')
+        .bind(id)
+        .first()
+      if (!row) throw new HttpError(404, 'Pedido não encontrado.')
+      return json({ pedido: privatePedido(row) })
+    }
+
+    return json({ erro: 'Rota não encontrada.' }, 404)
   }
 
   /* --- área da equipe --- */
@@ -725,6 +849,14 @@ async function handleApi(request, env, url) {
           sets.push('funcao = ?')
           valores.push(corpo.funcao.trim().slice(0, 60) || null)
         }
+        if (typeof corpo.discord_id === 'string') {
+          const discordId = normalizarDiscord(corpo.discord_id)
+          if (corpo.discord_id.trim() && !discordId) {
+            throw new HttpError(400, 'Discord ID inválido (use o ID numérico do usuário).')
+          }
+          sets.push('discord_id = ?')
+          valores.push(discordId)
+        }
         if (!sets.length) throw new HttpError(400, 'Nada para atualizar.')
 
         await env.DB.prepare(`UPDATE mecanicos SET ${sets.join(', ')} WHERE id = ?`)
@@ -734,7 +866,30 @@ async function handleApi(request, env, url) {
       }
     }
 
-    if (secao === 'mecanicos') {
+          if (secao === 'ponto') {
+        if (metodo !== 'POST') throw new HttpError(405, 'Método não permitido.')
+        const corpo = await request.json().catch(() => ({}))
+        const aberto = Boolean(corpo.aberto)
+        const agora = aberto ? new Date().toISOString() : null
+        await env.DB.prepare(
+          'UPDATE mecanicos SET online = ?, online_desde = ? WHERE id = ?',
+        )
+          .bind(aberto ? 1 : 0, agora, user.id)
+          .run()
+        if (env.DISCORD_WEBHOOK_PONTO) {
+          const content = aberto
+            ? `🟢 ${user.nome} abriu o ponto`
+            : `🔴 ${user.nome} fechou o ponto`
+          fetch(env.DISCORD_WEBHOOK_PONTO, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ content }),
+          }).catch(() => {})
+        }
+        return json({ ok: true, online: aberto })
+      }
+
+      if (secao === 'mecanicos') {
       if (!admin) throw new HttpError(403, 'Só o admin da oficina cadastra mecânicos.')
 
       if (partes.length === 3 && metodo === 'GET') {
@@ -825,6 +980,14 @@ async function handleApi(request, env, url) {
           if (typeof corpo.funcao === 'string') {
             sets.push('funcao = ?')
             valores.push(corpo.funcao.trim().slice(0, 60) || null)
+          }
+          if (typeof corpo.discord_id === 'string') {
+            const discordId = normalizarDiscord(corpo.discord_id)
+            if (corpo.discord_id.trim() && !discordId) {
+              throw new HttpError(400, 'Discord ID inválido (use o ID numérico do usuário).')
+            }
+            sets.push('discord_id = ?')
+            valores.push(discordId)
           }
           if (typeof corpo.disponivel === 'boolean') {
             sets.push('disponivel = ?')
@@ -948,6 +1111,28 @@ async function handleApi(request, env, url) {
 
         if (!resultado.meta?.changes) {
           throw new HttpError(409, 'Esse pedido saiu da fila enquanto você aceitava.')
+        }
+
+        const pedidoAceito = await env.DB.prepare(
+          'SELECT id, nome, contato, cliente_discord_id FROM pedidos WHERE id = ?',
+        )
+          .bind(id)
+          .first()
+        if (env.DISCORD_BOT_TOKEN && pedidoAceito?.cliente_discord_id) {
+          const conteudo =
+            `✅ Seu pedido #${id} foi aceito!\n` +
+            `Mecânico responsável: ${user.nome}\n` +
+            `Contato da oficina: ${user.telefone || 'ver site'}`
+          await enviarDiscordDM(env, pedidoAceito.cliente_discord_id, conteudo)
+        }
+        if (env.DISCORD_WEBHOOK_PEDIDOS) {
+          fetch(env.DISCORD_WEBHOOK_PEDIDOS, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              content: `✅ Pedido #${id} aceito por ${user.nome}`,
+            }),
+          }).catch(() => {})
         }
         return json({ ok: true, mecanico: user.nome })
       }

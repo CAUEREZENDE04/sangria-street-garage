@@ -25,6 +25,11 @@ const erroMecanico = document.querySelector('#erro-mecanico')
 const okMecanico = document.querySelector('#ok-mecanico')
 const botaoDisponibilidade = document.querySelector('[data-disponibilidade]')
 const textoDisponibilidade = document.querySelector('[data-disponibilidade-texto]')
+const botaoPonto = document.querySelector('[data-ponto]')
+const textoPonto = document.querySelector('[data-ponto-texto]')
+const inputDiscordId = document.querySelector('[data-discord-id]')
+const botaoSalvarDiscord = document.querySelector('[data-salvar-discord]')
+const okDiscord = document.querySelector('[data-discord-ok]')
 const recentes = document.querySelector('#perfil-recentes')
 const okEquipe = document.querySelector('#ok-equipe-admin')
 
@@ -45,6 +50,13 @@ function pintarDisponibilidade(disponivel) {
   if (textoDisponibilidade) {
     textoDisponibilidade.textContent = disponivel ? 'Disponível no site' : 'Fora do site'
   }
+}
+
+function pintarPonto(online) {
+  if (!botaoPonto) return
+  botaoPonto.classList.toggle('is-on', Boolean(online))
+  botaoPonto.setAttribute('aria-pressed', String(Boolean(online)))
+  if (textoPonto) textoPonto.textContent = online ? 'Aberto' : 'Fechado'
 }
 
 function entrar(dados) {
@@ -74,6 +86,8 @@ function entrar(dados) {
 
   painelAdmin.hidden = dados.perfil !== 'admin'
   pintarDisponibilidade(dados.disponivel)
+  pintarPonto(dados.online)
+  if (inputDiscordId) inputDiscordId.value = dados.discord_id || ''
   carregarPerfil()
   carregarPedidos()
   carregarDesigns()
@@ -164,6 +178,10 @@ async function carregarPerfil() {
     document.querySelector('[data-stat-andamento]').textContent = usuario.em_andamento
     document.querySelector('[data-stat-concluidos]').textContent = usuario.concluidos
     pintarDisponibilidade(usuario.disponivel)
+    pintarPonto(usuario.online)
+    if (inputDiscordId) inputDiscordId.value = usuario.discord_id || ''
+    if (eu) eu.online = usuario.online
+    if (eu) eu.discord_id = usuario.discord_id
 
     recentes.innerHTML =
       usuario.recentes && usuario.recentes.length
@@ -192,6 +210,49 @@ botaoDisponibilidade?.addEventListener('click', async () => {
     alert('Não foi possível mudar a sua disponibilidade agora.')
   } finally {
     botaoDisponibilidade.disabled = false
+  }
+})
+
+botaoPonto?.addEventListener('click', async () => {
+  if (!eu) return
+  const alvo = !eu.online
+  botaoPonto.disabled = true
+  try {
+    const resposta = await fetch('/api/painel/ponto', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ aberto: alvo }),
+    })
+    if (!resposta.ok) throw new Error()
+    eu.online = alvo
+    pintarPonto(alvo)
+  } catch {
+    alert('Não foi possível mudar o ponto agora.')
+  } finally {
+    botaoPonto.disabled = false
+  }
+})
+
+botaoSalvarDiscord?.addEventListener('click', async () => {
+  if (!eu || !inputDiscordId) return
+  botaoSalvarDiscord.disabled = true
+  try {
+    const resposta = await fetch('/api/painel/perfil', {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ discord_id: inputDiscordId.value }),
+    })
+    if (!resposta.ok) throw new Error()
+    eu.discord_id = inputDiscordId.value.trim() || null
+    if (okDiscord) {
+      okDiscord.textContent = 'Discord ID salvo.'
+      okDiscord.hidden = false
+      setTimeout(() => (okDiscord.hidden = true), 3000)
+    }
+  } catch {
+    alert('Não foi possível salvar o Discord ID.')
+  } finally {
+    botaoSalvarDiscord.disabled = false
   }
 })
 
@@ -633,6 +694,16 @@ const linhaMecanico = (mecanico) => {
           />
         </label>
         <label class="field">
+          <span>Discord ID <em>(opcional)</em></span>
+          <input
+            type="text"
+            name="discord_id"
+            maxlength="20"
+            placeholder="ID numérico do usuário"
+            value="${esc(mecanico.discord_id || '')}"
+          />
+        </label>
+        <label class="field">
           <span>Função</span>
           <input type="text" name="funcao" maxlength="60" value="${esc(mecanico.funcao || '')}" placeholder="Ex.: Motor e preparação" />
         </label>
@@ -826,7 +897,13 @@ listaEquipeAdmin.addEventListener('submit', async (event) => {
       return
     }
     const telefone = `${digitos.slice(0, 3)}-${digitos.slice(3)}`
-    patch = { nome, login, telefone, funcao: String(dados.get('funcao') || '').trim() }
+    patch = {
+      nome,
+      login,
+      telefone,
+      funcao: String(dados.get('funcao') || '').trim(),
+      discord_id: String(dados.get('discord_id') || '').trim(),
+    }
   }
 
   const botao = form.querySelector('button[type="submit"]')
