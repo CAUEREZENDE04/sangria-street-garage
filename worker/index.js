@@ -792,6 +792,30 @@ async function handleApi(request, env, url) {
           const sets = []
           const valores = []
 
+          if (typeof corpo.nome === 'string') {
+            const nome = corpo.nome.trim().replace(/\s+/g, ' ')
+            if (nome.length < 3) throw new HttpError(400, 'O nome precisa ter pelo menos 3 caracteres.')
+            if (nome.length > 80) throw new HttpError(400, 'O nome passou de 80 caracteres.')
+            sets.push('nome = ?')
+            valores.push(nome)
+          }
+          if (typeof corpo.login === 'string') {
+            const login = corpo.login.trim().toLowerCase()
+            if (!/^[a-z0-9._-]{3,24}$/.test(login)) {
+              throw new HttpError(
+                400,
+                'O login precisa ter de 3 a 24 caracteres: letras, números, ponto, hífen ou underline.',
+              )
+            }
+            const ocupado = await env.DB.prepare(
+              'SELECT id FROM mecanicos WHERE login = ? AND id <> ?',
+            )
+              .bind(login, id)
+              .first()
+            if (ocupado) throw new HttpError(409, 'Já existe um mecânico com esse login.')
+            sets.push('login = ?')
+            valores.push(login)
+          }
           if (typeof corpo.telefone === 'string' && corpo.telefone.trim()) {
             const telefone = normalizarTelefone(corpo.telefone)
             if (!telefone) throw new HttpError(400, 'Use o telefone no formato 000-111 (6 dígitos).')

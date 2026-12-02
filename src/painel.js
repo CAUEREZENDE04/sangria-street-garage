@@ -606,6 +606,21 @@ const linhaMecanico = (mecanico) => {
     <form class="mecanico-edit" data-form-editar hidden novalidate>
       <div class="mecanico-edit__grid">
         <label class="field">
+          <span>Nome</span>
+          <input type="text" name="nome" maxlength="80" required value="${esc(mecanico.nome)}" />
+        </label>
+        <label class="field">
+          <span>Login de acesso</span>
+          <input
+            type="text"
+            name="login"
+            maxlength="24"
+            required
+            autocapitalize="none"
+            value="${esc(mecanico.login)}"
+          />
+        </label>
+        <label class="field">
           <span>Telefone</span>
           <input
             type="tel"
@@ -791,6 +806,19 @@ listaEquipeAdmin.addEventListener('submit', async (event) => {
     }
     patch = { senha }
   } else {
+    const nome = String(dados.get('nome') || '').trim().replace(/\s+/g, ' ')
+    if (nome.length < 3) {
+      erro.textContent = 'O nome precisa ter pelo menos 3 caracteres.'
+      erro.hidden = false
+      return
+    }
+    const login = String(dados.get('login') || '').trim().toLowerCase()
+    if (!/^[a-z0-9._-]{3,24}$/.test(login)) {
+      erro.textContent =
+        'O login precisa ter de 3 a 24 caracteres: letras, números, ponto, hífen ou underline.'
+      erro.hidden = false
+      return
+    }
     const digitos = String(dados.get('telefone') || '').replace(/\D+/g, '')
     if (digitos.length !== 6) {
       erro.textContent = 'Use o telefone no formato 000-111 (6 dígitos).'
@@ -798,7 +826,7 @@ listaEquipeAdmin.addEventListener('submit', async (event) => {
       return
     }
     const telefone = `${digitos.slice(0, 3)}-${digitos.slice(3)}`
-    patch = { telefone, funcao: String(dados.get('funcao') || '').trim() }
+    patch = { nome, login, telefone, funcao: String(dados.get('funcao') || '').trim() }
   }
 
   const botao = form.querySelector('button[type="submit"]')
@@ -811,7 +839,7 @@ listaEquipeAdmin.addEventListener('submit', async (event) => {
     if (okEquipe) {
       okEquipe.textContent = trocandoSenha
         ? 'Senha redefinida. Passa a nova senha pro mecânico.'
-        : 'Telefone e função atualizados.'
+        : 'Dados do cadastro atualizados.'
       okEquipe.hidden = false
     }
   } catch (error) {
