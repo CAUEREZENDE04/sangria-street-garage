@@ -3,6 +3,8 @@
 Site no ar: **https://sangria-street-garage-7bxrat.freebuff.site** (Worker + D1 + R2
 no Freebuff Sites, banco e bucket próprios da produção).
 
+Código: **https://github.com/CAUEREZENDE04/sangria-street-garage**
+
 Site da mecânica com banco de dados próprio: pedidos de design enviados pelos
 clientes, carrossel de designs publicados pela equipe, cadastro de mecânicos pelo
 admin e painel com login individual.
