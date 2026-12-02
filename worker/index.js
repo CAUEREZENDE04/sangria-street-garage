@@ -5,7 +5,7 @@
  *   env.DB    -> D1 (SQLite) com os pedidos, os mecânicos e os designs publicados
  *   env.FILES -> R2 com as fotos enviadas pelo site e pelos mecânicos
  * Variáveis de ambiente:
- *   ADMIN_LOGIN / ADMIN_SENHA / ADMIN_NOME -> admin criado no primeiro acesso
+ *   ADMIN_LOGIN / ADMIN_SENHA / ADMIN_NOME -> admin criado no primeiro acesso (se definidos)
  *   SESSION_SECRET -> segredo que assina o cookie de sessão
  */
 
@@ -17,9 +17,6 @@ const IMAGE_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'we
 const STATUS_ATUALIZAVEIS = new Set(['em_andamento', 'concluido', 'cancelado'])
 // O WebCrypto do Workers recusa PBKDF2 acima de 100.000 iterações.
 const PASSWORD_ITERATIONS = 100000
-
-// Admin só usado quando ADMIN_LOGIN/ADMIN_SENHA não estão configurados (desenvolvimento).
-const DEV_ADMIN = { login: 'admin', senha: 'sangria2004', nome: 'Nando Sangria' }
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS pedidos (
@@ -132,18 +129,19 @@ async function ensureSchema(env) {
         await env.DB.prepare('ALTER TABLE designs ADD COLUMN mecanico_id INTEGER').run()
       }
 
+      // Sem ADMIN_LOGIN/ADMIN_SENHA (vindos de secret) nenhum admin é semeado.
       const existentes = await env.DB.prepare('SELECT COUNT(*) AS total FROM mecanicos').first()
-      if (!existentes?.total) {
-        const login = String(env.ADMIN_LOGIN || DEV_ADMIN.login).trim().toLowerCase()
-        const senha = String(env.ADMIN_SENHA || DEV_ADMIN.senha)
+      const loginAdmin = String(env.ADMIN_LOGIN || '').trim().toLowerCase()
+      const senhaAdmin = String(env.ADMIN_SENHA || '')
+      if (!existentes?.total && loginAdmin && senhaAdmin) {
         await env.DB.prepare(
           `INSERT INTO mecanicos (nome, login, senha_hash, telefone, funcao, perfil, ativo, disponivel, criado_em)
            VALUES (?, ?, ?, ?, ?, 'admin', 1, 1, ?)`,
         )
           .bind(
-            String(env.ADMIN_NOME || DEV_ADMIN.nome),
-            login,
-            await hashPassword(senha),
+            String(env.ADMIN_NOME || 'Admin da oficina'),
+            loginAdmin,
+            await hashPassword(senhaAdmin),
             String(env.OFICINA_TELEFONE || '(11) 3672-4480'),
             'Dono da oficina',
             new Date().toISOString(),

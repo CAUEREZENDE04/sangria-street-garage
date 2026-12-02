@@ -32,11 +32,11 @@ galeria, equipe e pedidos não carregam.
 ## Acesso da equipe
 
 - Painel: `http://127.0.0.1:8787/painel`
-- Admin de desenvolvimento: login `admin`, senha `sangria2004`
-  (`ADMIN_LOGIN` / `ADMIN_SENHA` em `wrangler.jsonc`)
 
-O primeiro acesso cria o admin automaticamente, se ainda não existir nenhum
-mecânico no banco. **Não existe cadastro pelo site:** só o admin cria mecânicos,
+O admin é criado no primeiro acesso **somente** se `ADMIN_LOGIN`, `ADMIN_SENHA` e
+(opcionalmente) `ADMIN_NOME` estiverem definidos no ambiente: em produção como
+secrets do Sites, localmente em um `.dev.vars` (fora do git). Nenhuma senha ou
+login de admin fica no repositório. **Não existe cadastro pelo site:** só o admin cria mecânicos,
 na seção "Mecânicos cadastrados" do painel, definindo nome, login, senha inicial,
 telefone e função. O mecânico entra com esse login e senha.
 
@@ -101,9 +101,8 @@ R2 (binding `FILES`) próprios. `bun run build` gera `dist/` e o deploy usa o
 
 Para atualizar o ar: rode `bun run build` e publique o ambiente `production` de
 novo pelo Freebuff Sites. `ADMIN_LOGIN`, `ADMIN_SENHA` e `SESSION_SECRET` ficam
-como secrets do site (não neste repositório); a senha de demonstração do
-`wrangler.jsonc` serve só para o ambiente local. O `site.json` guarda o id do
-site publicado.
+como secrets do site (não neste repositório). O `site.json` guarda o id do site
+publicado.
 
 > Senhas usam PBKDF2-SHA256 com 100.000 iterações: é o máximo aceito pelo
 > WebCrypto do Cloudflare Workers. Os hashes guardam o número de iterações usado,

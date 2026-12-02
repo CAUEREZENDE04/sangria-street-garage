@@ -22,11 +22,10 @@
       "bucket_name": "sangria-files"
     }
   ],
+  // Credenciais do admin NÃO ficam aqui: use secrets/vars do ambiente
+  // (ADMIN_LOGIN, ADMIN_SENHA, SESSION_SECRET) ou um .dev.vars local.
   "vars": {
-    "ADMIN_LOGIN": "admin",
-    "ADMIN_SENHA": "sangria2004",
     "ADMIN_NOME": "Nando Sangria",
-    "OFICINA_TELEFONE": "(11) 3672-4480",
-    "SESSION_SECRET": "troque-este-segredo-no-deploy"
+    "OFICINA_TELEFONE": "(11) 3672-4480"
   }
 }
