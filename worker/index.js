@@ -805,6 +805,44 @@ async function handleApi(request, env, url) {
             sets.push('senha_hash = ?')
             valores.push(await hashPassword(corpo.senha))
           }
+          if (corpo.perfil === 'admin' || corpo.perfil === 'mecanico') {
+            const alvo = await env.DB.prepare(
+              'SELECT perfil, ativo FROM mecanicos WHERE id = ?',
+            )
+              .bind(id)
+              .first()
+            if (!alvo) throw new HttpError(404, 'Mecânico não encontrado.')
+
+            if (alvo.perfil !== corpo.perfil) {
+              if (corpo.perfil === 'admin' && !alvo.ativo) {
+                throw new HttpError(
+                  409,
+                  'Ative o acesso desse mecânico antes de promovê-lo a admin.',
+                )
+              }
+              if (corpo.perfil === 'mecanico') {
+                if (id === user.id) {
+                  throw new HttpError(
+                    409,
+                    'Você não pode rebaixar o seu próprio acesso. Peça para outro admin fazer isso.',
+                  )
+                }
+                const outrosAdmins = await env.DB.prepare(
+                  "SELECT COUNT(*) AS total FROM mecanicos WHERE perfil = 'admin' AND ativo = 1 AND id <> ?",
+                )
+                  .bind(id)
+                  .first()
+                if (!outrosAdmins?.total) {
+                  throw new HttpError(
+                    409,
+                    'A oficina precisa de pelo menos um admin ativo. Promova outra pessoa antes de rebaixar esta conta.',
+                  )
+                }
+              }
+              sets.push('perfil = ?')
+              valores.push(corpo.perfil)
+            }
+          }
 
           if (!sets.length) throw new HttpError(400, 'Nada para atualizar.')
 

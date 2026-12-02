@@ -674,6 +674,15 @@
   color: #8fe3b0;
 }
 
+.mecanico-admin__btn--admin {
+  border-color: rgba(240, 236, 228, 0.5);
+}
+
+.mecanico-admin__btn--admin:hover {
+  background: rgba(240, 236, 228, 0.12);
+  border-color: var(--bone);
+}
+
 .mecanico-admin__btn--danger {
   border-color: rgba(225, 20, 28, 0.35);
   color: #ff9a9e;

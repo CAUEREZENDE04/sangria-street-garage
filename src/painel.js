@@ -584,6 +584,13 @@ const linhaMecanico = (mecanico) => {
       </button>
       ${
         mecanico.perfil === 'admin'
+          ? euMesmo
+            ? ''
+            : '<button class="mecanico-admin__btn" type="button" data-rebaixar>Rebaixar para mecânico</button>'
+          : '<button class="mecanico-admin__btn mecanico-admin__btn--admin" type="button" data-promover>Promover a admin</button>'
+      }
+      ${
+        mecanico.perfil === 'admin'
           ? ''
           : `<button class="mecanico-admin__btn" type="button" data-ativo>${
               mecanico.ativo ? 'Desativar acesso' : 'Ativar acesso'
@@ -693,8 +700,43 @@ listaEquipeAdmin.addEventListener('click', async (event) => {
   const disponivel = cartao.querySelector('[data-disponivel]')
   const ativo = cartao.querySelector('[data-ativo]')
   const remover = cartao.querySelector('[data-remover]')
+  const promover = cartao.querySelector('[data-promover]')
+  const rebaixar = cartao.querySelector('[data-rebaixar]')
+  const nomeDoCartao = cartao.querySelector('.mecanico-admin__id strong')?.textContent.trim()
 
   try {
+    if (promover && event.target.closest('[data-promover]')) {
+      if (
+        !window.confirm(
+          `Promover ${nomeDoCartao} a admin? A conta passa a ver todos os pedidos e a gerenciar a equipe.`,
+        )
+      ) {
+        return
+      }
+      promover.disabled = true
+      await atualizarMecanico(id, { perfil: 'admin' })
+      if (okEquipe) {
+        okEquipe.textContent = `${nomeDoCartao} agora é admin.`
+        okEquipe.hidden = false
+      }
+      return
+    }
+    if (rebaixar && event.target.closest('[data-rebaixar]')) {
+      if (
+        !window.confirm(
+          `Rebaixar ${nomeDoCartao} para mecânico? A conta volta a ver só os pedidos dela e deixa de gerenciar a equipe.`,
+        )
+      ) {
+        return
+      }
+      rebaixar.disabled = true
+      await atualizarMecanico(id, { perfil: 'mecanico' })
+      if (okEquipe) {
+        okEquipe.textContent = `${nomeDoCartao} agora é mecânico.`
+        okEquipe.hidden = false
+      }
+      return
+    }
     if (event.target.closest('[data-disponivel]')) {
       disponivel.disabled = true
       await atualizarMecanico(id, { disponivel: !disponivel.classList.contains('is-on') })
