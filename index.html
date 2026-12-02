@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sangria Street Garage — Mecânica de rua na Lapa, São Paulo</title>
+    <meta
+      name="description"
+      content="Sangria Street Garage: mecânica de rua na Lapa desde 2004. Motor, suspensão, elétrica e preparação. Diagnóstico honesto, peça na sua frente e serviço de responsa."
+    />
+    <meta name="theme-color" content="#08080A" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Sangria Street Garage — Mecânica de rua na Lapa" />
+    <meta
+      property="og:description"
+      content="Mecânica de rua com serviço de responsa. Motor, suspensão, elétrica e preparação. Na Lapa, desde 2004."
+    />
+    <meta property="og:image" content="/images/sangria-hero.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Permanent+Marker&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="estrela" viewBox="0 0 24 24">
+          <path
+            d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="pin" viewBox="0 0 24 24">
+          <path
+            d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          />
+          <circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6" />
+        </symbol>
+        <symbol id="relogio" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <path d="M12 7.4v5l3.3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </symbol>
+        <symbol id="telefone" viewBox="0 0 24 24">
+          <path
+            d="M6.4 3.5h3l1.6 4-2 1.5a12.2 12.2 0 0 0 6 6l1.5-2 4 1.6v3a2 2 0 0 1-2.2 2A17.2 17.2 0 0 1 4.4 5.7a2 2 0 0 1 2-2.2z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="raio" viewBox="0 0 24 24">
+          <path d="M13.5 2.5L5 13.6h5.4L9.8 21.5 19 10.1h-5.6z" fill="currentColor" />
+        </symbol>
+        <symbol id="check" viewBox="0 0 24 24">
+          <path
+            d="M4 12.6l4.8 4.8L20 5.8"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+    <header class="site-header" id="topo">
+      <div class="wrap header-inner">
+        <a class="brand" href="#topo" aria-label="Sangria Street Garage — página inicial">
+          <img class="brand__mark" src="/images/sangria-logo.webp" alt="" width="512" height="512" />
+          <span class="brand__text">
+            <strong>Sangria</strong>
+            <span>Street Garage</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" id="nav" aria-label="Navegação principal">
+          <a href="#historia">A história</a>
+          <a href="#avaliacoes">Avaliações</a>
+          <a href="#design">Design</a>
+          <a href="#oficina">A oficina</a>
+          <a href="#localizacao">Onde estamos</a>
+          <button class="nav__pedidos" type="button" data-abrir-pedidos>
+            Pedidos
+            <span class="nav__badge" data-pedidos-badge hidden>0</span>
+          </button>
+          <a class="btn btn--red nav__cta" href="#equipe">Mecânicos de plantão</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <!-- 1. Tela inicial com a logo em destaque -->
+      <section class="hero" aria-labelledby="marca-titulo">
+        <div class="hero__bg">
+          <img
+            src="/images/sangria-hero.jpg"
+            alt="Garagem de rua da Sangria à noite, com carro preto sob luz vermelha e paredes cobertas de graffiti"
+            fetchpriority="high"
+          />
+        </div>
+
+        <div class="wrap hero__inner">
+          <div class="hero__content">
+            <p class="hero__kicker">Street garage · Lapa, São Paulo · desde 2004</p>
+
+            <div class="lockup">
+              <img
+                class="lockup__mark"
+                src="/images/sangria-logo.webp"
+                alt="Logo Sangria: coroa vermelha com tinta escorrendo sobre fundo preto"
+                width="512"
+                height="512"
+              />
+              <div class="lockup__text">
+                <h1 class="lockup__name" id="marca-titulo">Sangria</h1>
+                <p class="lockup__sub">Street Garage</p>
+              </div>
+            </div>
+
+            <p class="hero__lead">
+              Mecânica de rua com serviço de responsa. Motor, suspensão, elétrica e preparação —
+              diagnóstico honesto, peça na sua frente e o carro pronto no prazo. Sem conversa fiada.
+            </p>
+
+            <div class="hero__actions">
+              <a class="btn btn--red" href="#equipe">Falar com um mecânico</a>
+              <a class="btn btn--line" href="#localizacao">Onde fica a oficina</a>
+              <button class="btn btn--line" type="button" data-abrir-design>Pedir meu design</button>
+            </div>
+
+            <ul class="hero__tags" aria-label="Especialidades">
+              <li>Motor</li>
+              <li>Suspensão</li>
+              <li>Elétrica</li>
+              <li>Preparação</li>
+            </ul>
+          </div>
+
+          <aside class="hero__card" aria-label="Informações rápidas da oficina">
+            <p class="hero__card-label">Nota da quebrada</p>
+            <div class="hero__rating">
+              <strong>4,9</strong>
+              <div>
+                <span class="stars" aria-label="Nota 4,9 de 5">
+                  <svg aria-hidden="true"><use href="#estrela" /></svg>
+                  <svg aria-hidden="true"><use href="#estrela" /></svg>
+                  <svg aria-hidden="true"><use href="#estrela" /></svg>
+                  <svg aria-hidden="true"><use href="#estrela" /></svg>
+                  <svg aria-hidden="true"><use href="#estrela" /></svg>
+                </span>
+                <span class="hero__rating-count">342 avaliações de clientes</span>
+              </div>
+            </div>
+            <hr />
+            <p class="hero__card-line"><span class="dot"></span> Aberta agora · até 19h</p>
+            <p class="hero__card-line hero__card-line--muted">Seg a sex, 9h às 19h · Sáb, 9h às 15h</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Faixa rolante -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Motor</span><i>◆</i><span>Suspensão</span><i>◆</i><span>Elétrica</span><i>◆</i>
+          <span>Preparação</span><i>◆</i><span>Funilaria</span><i>◆</i><span>Diagnóstico</span><i>◆</i>
+          <span>Motor</span><i>◆</i><span>Suspensão</span><i>◆</i><span>Elétrica</span><i>◆</i>
+          <span>Preparação</span><i>◆</i><span>Funilaria</span><i>◆</i><span>Diagnóstico</span><i>◆</i>
+        </div>
+      </div>
+
+      <!-- Faixa de números -->
+      <section class="stats" aria-label="Números da oficina">
+        <div class="wrap stats__grid">
+          <div class="stat">
+            <strong>22</strong>
+            <span>anos de rua<br />no mesmo endereço</span>
+          </div>
+          <div class="stat">
+            <strong>12 mil+</strong>
+            <span>carros atendidos<br />desde 2004</span>
+          </div>
+          <div class="stat">
+            <strong>8</strong>
+            <span>boxes e elevadores<br />sem fila de espera</span>
+          </div>
+          <div class="stat">
+            <strong>90 dias</strong>
+            <span>de garantia<br />em peça e serviço</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. História da mecânica -->
+      <section class="story section" id="historia" aria-labelledby="historia-titulo">
+        <div class="wrap story__grid">
+          <div class="story__text reveal">
+            <p class="eyebrow">A história</p>
+            <h2 id="historia-titulo">Começou com um Gol branco e um portão de garagem.</h2>
+            <p>
+              Em 2004, Nando Sangria abriu meia porta de uma garagem na Rua Clélia com dois macacos,
+              uma caixa de ferramentas herdada do pai e a placa pintada à mão que até hoje está na
+              parede. O primeiro cliente foi um vizinho com o radiador estourado. O segundo, o primo
+              dele. O terceiro veio de outra quebrada, porque alguém falou que ali o serviço era honesto.
+            </p>
+            <p>
+              Vinte e dois anos depois, a Sangria ocupa o quarteirão inteiro: oito boxes, equipe fixa
+              de nove mecânicos e scanner atualizado. Continua atendendo o carro de rua, o carro de
+              família e o projeto de quem passa a semana inteira pensando em motor. O que não muda é o
+              combinado do primeiro dia: nada é trocado sem você autorizar, a peça velha fica na caixa
+              pra você ver e o orçamento é o mesmo do começo ao fim.
+            </p>
+            <p>
+              Aqui não tem sala de espera com ar-condicionado e revista. Tem café no bule, som no
+              rádio e um elevador livre pra você acompanhar o serviço de perto. É oficina de rua — e
+              é disso que a gente entende.
+            </p>
+
+            <ul class="values">
+              <li><svg aria-hidden="true"><use href="#check" /></svg> Orçamento explicado peça por peça</li>
+              <li><svg aria-hidden="true"><use href="#check" /></svg> Peça usada guardada pra você conferir</li>
+              <li><svg aria-hidden="true"><use href="#check" /></svg> Garantia de 90 dias por escrito</li>
+            </ul>
+          </div>
+
+          <div class="story__side reveal">
+            <figure class="story__figure">
+              <img
+                src="/images/sangria-mecanico.jpg"
+                alt="Nando Sangria, fundador da oficina, de regata preta e braços tatuados, em frente à garagem iluminada por luz vermelha"
+                loading="lazy"
+              />
+              <figcaption>
+                <strong>Nando Sangria</strong>
+                <span>Fundador e cabeça de chave</span>
+              </figcaption>
+            </figure>
+            <blockquote class="story__quote">
+              “Carro bom não é carro caro. É carro cuidado.”
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Avaliações de clientes -->
+      <section class="reviews section" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
+        <div class="wrap">
+          <header class="reviews__head reveal">
+            <div>
+              <p class="eyebrow eyebrow--dark">A voz da rua</p>
+              <h2 id="avaliacoes-titulo">Quem confia, volta.<br />E ainda traz o brother.</h2>
+            </div>
+            <div class="reviews__score">
+              <strong>4,9</strong>
+              <div>
+                <span class="stars" aria-label="Nota 4,9 de 5">
+                  <svg aria-hidden="true"><use href="#estrela" /></svg>
+                  <svg aria-hidden="true"><use href="#estrela" /></svg>
+                  <svg aria-hidden="true"><use href="#estrela" /></svg>
+                  <svg aria-hidden="true"><use href="#estrela" /></svg>
+                  <svg aria-hidden="true"><use href="#estrela" /></svg>
+                </span>
+                <span>342 avaliações de clientes</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="reviews__grid">
+            <article class="review reveal">
+              <span class="stars" aria-label="Nota 5 de 5">
+                <svg aria-hidden="true"><use href="#estrela" /></svg>
+                <svg aria-hidden="true"><use href="#estrela" /></svg>
+                <svg aria-hidden="true"><use href="#estrela" /></svg>
+                <svg aria-hidden="true"><use href="#estrela" /></svg>
+                <svg aria-hidden="true"><use href="#estrela" /></svg>
+              </span>
+              <blockquote>
+                “Levei o Gol pra acertar o mapa e voltei com o carro andando liso. O Nando abriu o
+                capô, me mostrou cada peça e explicou o que dava pra segurar. Preço de rua, serviço
+                de gente grande.”
+              </blockquote>
+              <footer>
+                <span class="avatar" aria-hidden="true">BG</span>
+                <div>
+                  <strong>Biel do Gol</strong>
+                  <span>Gol G4 turbo · cliente desde 2019</span>
+                </div>
+              </footer>
+            </article>
+
+            <article class="review reveal">
+              <span class="stars" aria-label="Nota 5 de 5">
+                <svg aria-hidden="true"><use href="#estrela" /></svg>
+                <svg aria-hidden="true"><use href="#estrela" /></svg>
+                <svg aria-hidden="true"><use href="#estrela" /></svg>
+                <svg aria-hidden="true"><use href="#estrela" /></svg>
+                <svg aria-hidden="true"><use href="#estrela" /></svg>
+              </span>
+              <blockquote>
+                “Pedi a troca de uma peça que outra oficina jurou que estava ruim. Aqui testaram na
+                minha frente, disseram que não precisava e me cobraram menos do que eu esperava.
+                Saí cliente.”
+              </blockquote>
+              <footer>
+                <span class="avatar" aria-hidden="true">DC</span>
+                <div>
+                  <strong>Dona Célia</strong>
+                  <span>Honda Fit · cliente desde 2011</span>
+                </div>
+              </footer>
+            </article>
+
+            <article class="review reveal">
+              <span class="stars" aria-label="Nota 5 de 5">
+                <svg aria-hidden="true"><use href="#estrela" /></svg>
+                <svg aria-hidden="true"><use href="#estrela" /></svg>
+                <svg aria-hidden="true"><use href="#estrela" /></svg>
+                <svg aria-hidden="true"><use href="#estrela" /></svg>
+                <svg aria-hidden="true"><use href="#estrela" /></svg>
+              </span>
+              <blockquote>
+                “Cheguei com o carro no reboque numa sexta à noite, sem esperança. Sábado de manhã
+                estava andando. Sem enrolação, sem taxa escondida e com a nota na mão.”
+              </blockquote>
+              <footer>
+                <span class="avatar" aria-hidden="true">MD</span>
+                <div>
+                  <strong>MC Du</strong>
+                  <span>Civic SI · cliente desde 2022</span>
+                </div>
+              </footer>
+            </article>
+          </div>
+
+          <p class="reviews__note reveal">
+            Depoimentos recolhidos no mural da oficina e nas conversas de porta de box.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. Foto da mecânica -->
+      <section class="workshop section" id="oficina" aria-labelledby="oficina-titulo">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">Por dentro da Sangria</p>
+            <h2 id="oficina-titulo">Oficina de rua, estrutura de time grande.</h2>
+            <p>
+              Oito boxes, bancadas organizadas e equipamento de diagnóstico atualizado. Aqui o carro
+              entra com histórico, sai com relatório — e você acompanha tudo de perto, se quiser.
+            </p>
+          </header>
+
+          <figure class="workshop__figure reveal">
+            <img
+              src="/images/sangria-garagem.jpg"
+              alt="Interior da oficina Sangria à noite: carro no elevador, luminárias vermelhas, armários de ferramentas e paredes com graffiti"
+              loading="lazy"
+            />
+            <figcaption class="workshop__caption">
+              <span class="workshop__tag">Do diagnóstico ao mapa</span>
+              <p>
+                Leitura de central, teste de compressão e análise de suspensão antes de qualquer
+                orçamento. Nada de trocar peça no chute.
+              </p>
+            </figcaption>
+          </figure>
+
+          <ul class="workshop__facts">
+            <li><span>8</span> boxes, elevadores e alinhamento</li>
+            <li><span>9</span> mecânicos fixos, sem terceirizar</li>
+            <li><span>1 dia</span> é o prazo médio dos serviços de rotina</li>
+            <li><span>Sim</span> aceitamos peça trazida pelo cliente</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. Galeria de designs da estética -->
+      <section class="designs section" id="design" aria-labelledby="design-titulo">
+        <div class="wrap">
+          <header class="designs__head reveal">
+            <div>
+              <p class="eyebrow eyebrow--dark">Galeria da rua</p>
+              <h2 id="design-titulo">Design que sai daqui com assinatura.</h2>
+              <p class="designs__lead">
+                Envelopamento, adesivo, pinstripe e pintura autoral. Todo carro que passa pela
+                estética entra na parede da oficina — e nesta galeria, atualizada pela própria equipe.
+              </p>
+            </div>
+            <div class="designs__actions">
+              <button class="btn btn--red" type="button" data-abrir-design>Pedir meu design</button>
+              <a class="btn btn--line-dark" href="/painel">Área dos mecânicos</a>
+            </div>
+          </header>
+
+          <div class="carrossel" data-carrossel>
+            <div class="carrossel__viewport">
+              <div class="carrossel__track" id="galeria-designs" aria-live="polite">
+                <p class="designs__carregando">Carregando a galeria…</p>
+              </div>
+            </div>
+            <div class="carrossel__bar">
+              <p class="carrossel__count" data-carrossel-count></p>
+              <div class="carrossel__btns">
+                <button class="carrossel__btn" type="button" data-carrossel-prev aria-label="Design anterior">
+                  ←
+                </button>
+                <button class="carrossel__btn" type="button" data-carrossel-next aria-label="Próximo design">
+                  →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="designs__note">
+            A galeria é atualizada pela equipe direto do painel, logo depois que o carro sai do box.
+          </p>
+        </div>
+      </section>
+
+      <!-- 6. Equipe de plantão -->
+      <section class="equipe section" id="equipe" aria-labelledby="equipe-titulo">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">Plantão da equipe</p>
+            <h2 id="equipe-titulo">Fala direto com quem está no box.</h2>
+            <p>
+              Estes são os mecânicos cadastrados que estão disponíveis agora. O telefone é o do
+              próprio mecânico — liga direto, sem passar por atendimento.
+            </p>
+          </header>
+
+          <div class="equipe__grid" id="equipe-mecanicos" aria-live="polite">
+            <p class="equipe__carregando">Carregando a equipe…</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Localização em destaque -->
+      <section class="location" id="localizacao" aria-labelledby="localizacao-titulo">
+        <div class="hazard" aria-hidden="true"></div>
+        <div class="wrap location__inner">
+          <header class="location__head reveal">
+            <p class="eyebrow eyebrow--bone">Onde a Sangria fica</p>
+            <h2 id="localizacao-titulo">Rua Clélia, 1428.<br />A 900 m do metrô Lapa.</h2>
+            <p>
+              Portão preto com a coroa vermelha pintada na parede. Estacionamento na porta e
+              entrada pelo vão da garagem — se tocar o carro alto, passa de boa.
+            </p>
+          </header>
+
+          <div class="location__grid">
+            <div class="location__card reveal">
+              <div class="location__block">
+                <svg class="location__icon" aria-hidden="true"><use href="#pin" /></svg>
+                <div>
+                  <h3>Endereço</h3>
+                  <p>
+                    Rua Clélia, 1428 — Lapa<br />
+                    São Paulo — SP · CEP 05042-000
+                  </p>
+                  <a
+                    class="location__link"
+                    href="https://www.google.com/maps/search/?api=1&query=Rua+Cl%C3%A9lia+1428+Lapa+S%C3%A3o+Paulo"
+                    target="_blank"
+                    rel="noopener"
+                    >Abrir no mapa</a
+                  >
+                </div>
+              </div>
+
+              <div class="location__block">
+                <svg class="location__icon" aria-hidden="true"><use href="#relogio" /></svg>
+                <div>
+                  <h3>Horário de funcionamento</h3>
+                  <dl class="hours">
+                    <div><dt>Segunda a sexta</dt><dd>9h — 19h</dd></div>
+                    <div><dt>Sábado</dt><dd>9h — 15h</dd></div>
+                    <div><dt>Domingo e feriado</dt><dd>Fechado</dd></div>
+                  </dl>
+                </div>
+              </div>
+
+              <div class="location__block">
+                <svg class="location__icon" aria-hidden="true"><use href="#telefone" /></svg>
+                <div>
+                  <h3>Fala com a oficina</h3>
+                  <p>
+                    Recepção: <a href="tel:+551136724480">(11) 3672-4480</a><br />
+                    <a class="location__link" href="#equipe">Ver mecânicos disponíveis</a>
+                  </p>
+                </div>
+              </div>
+
+              <div class="location__actions">
+                <a
+                  class="btn btn--dark"
+                  href="https://www.google.com/maps/dir/?api=1&destination=Rua+Cl%C3%A9lia+1428+Lapa+S%C3%A3o+Paulo"
+                  target="_blank"
+                  rel="noopener"
+                  >Traçar rota</a
+                >
+                <a class="btn btn--outline-dark" href="tel:+551136724480">Ligar agora</a>
+              </div>
+            </div>
+
+            <div class="location__map reveal">
+              <iframe
+                title="Mapa com a localização da Sangria Street Garage na Rua Clélia, 1428, Lapa, São Paulo"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-46.7135%2C-23.5295%2C-46.6975%2C-23.5160&amp;layer=mapnik&amp;marker=-23.5227%2C-46.7054"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+              <div class="location__map-label">
+                <svg aria-hidden="true"><use href="#pin" /></svg>
+                <span>Sangria · Rua Clélia, 1428</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer__grid">
+        <div class="footer__brand">
+          <a class="brand brand--footer" href="#topo" aria-label="Sangria Street Garage — página inicial">
+            <img class="brand__mark" src="/images/sangria-logo.webp" alt="" width="512" height="512" />
+            <span class="brand__text">
+              <strong>Sangria</strong>
+              <span>Street Garage</span>
+            </span>
+          </a>
+          <p>
+            Mecânica de rua na Lapa, em São Paulo. Motor, suspensão, elétrica e preparação com
+            diagnóstico honesto e garantia de 90 dias. Na ativa desde 2004.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h3>A oficina</h3>
+          <p>
+            Rua Clélia, 1428 — Lapa<br />
+            São Paulo — SP<br />
+            (11) 3672-4480
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h3>Horários</h3>
+          <p>
+            Seg a sex · 9h às 19h<br />
+            Sábado · 9h às 15h<br />
+            Domingo · fechado
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h3>Atalhos</h3>
+          <ul>
+            <li><a href="#historia">A história</a></li>
+            <li><a href="#avaliacoes">Avaliações</a></li>
+            <li><a href="#design">Design</a></li>
+            <li><a href="#equipe">Mecânicos de plantão</a></li>
+            <li><a href="#oficina">A oficina</a></li>
+            <li><a href="#localizacao">Onde estamos</a></li>
+            <li><a href="/painel">Área dos mecânicos</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="wrap footer__bottom">
+        <span>© <span id="ano">2026</span> Sangria Street Garage · CNPJ 00.000.000/0001-00</span>
+        <span class="footer__street">Na rua desde 2004 · Lapa, SP</span>
+      </div>
+    </footer>
+
+    <!-- Pop-up: pedido de design do cliente -->
+    <dialog class="modal" id="modal-design" aria-labelledby="modal-design-titulo">
+      <div class="modal__panel">
+        <button class="modal__close" type="button" data-fechar aria-label="Fechar pedido de design">
+          ×
+        </button>
+
+        <header class="modal__head">
+          <p class="eyebrow">Pedido de design</p>
+          <h2 id="modal-design-titulo">Manda a ideia. A gente desenha.</h2>
+          <p class="modal__sub">
+            Conta o modelo, o horário em que você pode trazer o carro e, se já tiver uma referência,
+            anexa a foto. O pedido entra na fila e é aceito por um dos mecânicos, que responde no
+            contato informado.
+          </p>
+        </header>
+
+        <form class="form" id="form-design" novalidate>
+          <input type="hidden" name="design_id" value="" />
+
+          <div class="ref-design" data-ref-design hidden>
+            <img data-ref-imagem alt="" />
+            <div>
+              <span>Pedindo a partir deste design</span>
+              <strong data-ref-titulo></strong>
+              <small data-ref-veiculo></small>
+            </div>
+            <button type="button" data-ref-remover>Remover</button>
+          </div>
+
+          <div class="form__grid">
+            <label class="field">
+              <span>Seu nome</span>
+              <input type="text" name="nome" autocomplete="name" maxlength="80" required placeholder="Ex.: Biel do Gol" />
+            </label>
+            <label class="field">
+              <span>Telefone ou e-mail</span>
+              <input type="text" name="contato" autocomplete="tel" maxlength="80" required placeholder="(11) 90000-0000" />
+            </label>
+            <label class="field">
+              <span>Modelo do veículo</span>
+              <input type="text" name="veiculo" maxlength="80" required placeholder="Ex.: Golf GTI 2019" />
+            </label>
+            <label class="field">
+              <span>Horário em que você pode vir</span>
+              <input type="datetime-local" name="horario" required />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>A ideia do design <em>(opcional)</em></span>
+            <textarea name="mensagem" rows="3" maxlength="600" placeholder="Cores, referências, onde quer o adesivo..."></textarea>
+          </label>
+
+          <label class="upload">
+            <input type="file" name="foto" accept="image/jpeg,image/png,image/webp" data-upload />
+            <span class="upload__box">
+              <svg aria-hidden="true"><use href="#raio" /></svg>
+              <span>
+                <strong data-upload-nome>Já tem a referência? Anexe a foto</strong>
+                <small>JPG, PNG ou WebP até 6 MB</small>
+              </span>
+            </span>
+          </label>
+
+          <p class="form__erro" id="erro-design" role="alert" hidden></p>
+
+          <div class="form__foot">
+            <button class="btn btn--red" type="submit">Enviar pedido</button>
+            <button class="btn btn--line" type="button" data-fechar>Cancelar</button>
+          </div>
+        </form>
+
+        <div class="modal__done" data-sucesso hidden>
+          <p class="modal__done-mark">Pedido na mão.</p>
+          <p>
+            Recebemos seu pedido de design. A equipe responde no contato informado com o orçamento
+            e a confirmação do horário.
+          </p>
+          <button class="btn btn--red" type="button" data-fechar>Fechar</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Pop-up: pedidos que chegaram pelo site -->
+    <dialog class="modal modal--pedidos" id="modal-pedidos" aria-labelledby="modal-pedidos-titulo">
+      <div class="modal__panel">
+        <button class="modal__close" type="button" data-fechar aria-label="Fechar pedidos">×</button>
+
+        <header class="modal__head">
+          <p class="eyebrow">Fila da oficina</p>
+          <h2 id="modal-pedidos-titulo">Pedidos de design</h2>
+          <p class="modal__sub">
+            O que chegou pelo site e está na fila do box de estética. Cada pedido fica com o mecânico
+            que aceitou. Contato completo só no painel da equipe.
+          </p>
+        </header>
+
+        <div class="orders" id="lista-pedidos" aria-live="polite">
+          <p class="orders__vazio">Carregando…</p>
+        </div>
+
+        <footer class="modal__foot">
+          <span class="modal__foot-note" id="pedidos-resumo"></span>
+          <button class="btn btn--red" type="button" data-abrir-design>Quero pedir o meu</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

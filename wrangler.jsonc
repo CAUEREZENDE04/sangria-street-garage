@@ -1,0 +1,32 @@
+// Configuração local da Sangria. No Freebuff Sites os bindings DB e FILES
+// são injetados no deploy; aqui eles servem para rodar tudo na sua máquina.
+{
+  "name": "sangria-street-garage",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-11",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sangria-db",
+      "database_id": "11111111-1111-4111-8111-111111111111"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "sangria-files"
+    }
+  ],
+  "vars": {
+    "ADMIN_LOGIN": "admin",
+    "ADMIN_SENHA": "sangria2004",
+    "ADMIN_NOME": "Nando Sangria",
+    "OFICINA_TELEFONE": "(11) 3672-4480",
+    "SESSION_SECRET": "troque-este-segredo-no-deploy"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "sangria-street-garage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "dev:api": "vite build && node node_modules/wrangler/bin/wrangler.js dev --port 8787 --ip 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "devDependencies": {
+    "vite": "^8.3.0",
+    "wrangler": "4.30.0"
+  },
+  "description": "Site e painel da Sangria Street Garage (Worker + D1 + R2)"
+}

@@ -1,0 +1,773 @@
+.painel-body {
+  background:
+    radial-gradient(60% 40% at 100% 0%, rgba(225, 20, 28, 0.12), transparent 60%),
+    var(--bg);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.painel-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 0.7rem 0;
+  background: rgba(6, 6, 8, 0.94);
+  backdrop-filter: blur(14px) saturate(130%);
+  border-bottom: 1px solid var(--line);
+}
+
+.painel-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.painel-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.painel-bar__link {
+  font-size: 0.8rem;
+  color: var(--muted);
+  transition: color 0.18s ease;
+}
+
+.painel-bar__link:hover {
+  color: var(--bone);
+}
+
+.painel-bar__sair {
+  padding: 0.55rem 1rem;
+  font-size: 0.72rem;
+}
+
+.painel {
+  flex: 1;
+  width: min(1200px, 100% - clamp(2rem, 6vw, 5rem));
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 3.5rem) 0 4rem;
+}
+
+.painel__login {
+  max-width: 30rem;
+  padding: clamp(1.5rem, 4vw, 2.4rem);
+  background: #0c0c0f;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--red);
+  box-shadow: var(--shadow);
+}
+
+.painel__login h1,
+.painel__head h1 {
+  margin-bottom: 0.7rem;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+}
+
+.painel__lead {
+  max-width: 60ch;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #a8a29a;
+}
+
+.painel__form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.painel__hint {
+  margin-top: 1.2rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.painel__hint code {
+  padding: 0.15rem 0.4rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--bone);
+}
+
+.painel__head {
+  margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.painel__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: start;
+}
+
+.panel {
+  padding: clamp(1.2rem, 2.5vw, 1.8rem);
+  background: #0c0c0f;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--red);
+}
+
+.panel--galeria {
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  border-top-color: var(--line-strong);
+}
+
+.panel__head {
+  margin-bottom: 1.1rem;
+}
+
+.panel__head--row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.panel__head h2 {
+  margin-bottom: 0.35rem;
+  font-size: 1.5rem;
+}
+
+.panel__head p {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.panel__refresh {
+  flex-shrink: 0;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--bone);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.panel__refresh:hover {
+  border-color: var(--red);
+  color: #fff;
+}
+
+.panel__refresh:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.painel-pedidos {
+  display: grid;
+  gap: 0.65rem;
+  max-height: 40rem;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.pedido {
+  padding: 0.95rem 1rem;
+  background: #111114;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+}
+
+.pedido__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.pedido__top div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.pedido__top strong {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.pedido__contato {
+  font-size: 0.78rem;
+  color: var(--red-bright);
+  word-break: break-word;
+}
+
+.pedido__veiculo {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+
+.pedido__linha {
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  color: #b7b1a9;
+}
+
+.pedido__linha strong {
+  color: var(--bone);
+  font-weight: 600;
+}
+
+.pedido__espera {
+  margin-top: 0.4rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b7b1a9;
+}
+
+.pedido__espera.is-atrasado {
+  color: #ff9a9e;
+}
+
+.pedido__ref {
+  margin-top: 0.45rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.pedido__ref a {
+  color: var(--red-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pedido__msg {
+  margin-top: 0.55rem;
+  padding: 0.5rem 0.65rem;
+  border-left: 2px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #c9c3bb;
+}
+
+.pedido__foto {
+  display: inline-block;
+  margin-top: 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--red-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pedido__acoes {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.pedido__status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.pedido__status span {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pedido__status select {
+  padding: 0.42rem 0.6rem;
+  background: #17171b;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.pedido__apagar {
+  padding: 0.42rem 0.7rem;
+  border: 1px solid rgba(225, 20, 28, 0.35);
+  border-radius: 2px;
+  background: transparent;
+  color: #ff9a9e;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pedido__apagar:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.pedido__quando {
+  margin-top: 0.5rem;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.painel-galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.9rem;
+}
+
+.mini-design {
+  overflow: hidden;
+  background: #111114;
+  border: 1px solid var(--line);
+}
+
+.mini-design img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.mini-design__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 0.85rem 0.9rem;
+}
+
+.mini-design__body strong {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.mini-design__body span {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.mini-design__body button {
+  align-self: flex-start;
+  margin-top: 0.45rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ff9a9e;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.mini-design__body button:hover {
+  color: var(--red-bright);
+}
+
+.painel-bar__usuario {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+/* ---------- perfil do mecânico ---------- */
+.perfil {
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  padding: clamp(1.2rem, 2.5vw, 1.8rem);
+  background: linear-gradient(150deg, #121216, #0b0b0e);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--red);
+}
+
+.perfil__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.perfil__top h2 {
+  font-size: 1.5rem;
+}
+
+.perfil__funcao {
+  margin-top: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.perfil__presenca {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: flex-start;
+}
+
+.perfil__presenca-label {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.perfil__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.perfil__toggle.is-on {
+  border-color: rgba(61, 220, 132, 0.45);
+  color: #8fe3b0;
+}
+
+.perfil__toggle-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5b5b60;
+}
+
+.perfil__toggle.is-on .perfil__toggle-dot {
+  background: #3ddc84;
+  box-shadow: 0 0 0 4px rgba(61, 220, 132, 0.16);
+}
+
+.perfil__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 1.1rem 0;
+}
+
+.perfil__stats div {
+  padding: 0.7rem 0.85rem;
+  background: #0b0b0e;
+  border: 1px solid var(--line);
+}
+
+.perfil__stats dt {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.perfil__stats dd {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  line-height: 1;
+  color: var(--bone);
+}
+
+.perfil__recentes h3 {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.perfil__recentes ul {
+  display: grid;
+  gap: 0.4rem;
+  max-height: 14rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.recente {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.7rem;
+  background: #101014;
+  border: 1px solid var(--line);
+}
+
+.recente strong {
+  display: block;
+  font-size: 0.82rem;
+}
+
+.recente div span {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.perfil__vazio {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ---------- aceite de pedidos ---------- */
+.pedido__dono {
+  margin-top: 0.6rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.pedido__dono strong {
+  color: var(--red-bright);
+}
+
+.pedido__aceitar {
+  margin-left: auto;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.68rem;
+}
+
+/* ---------- admin: mecânicos ---------- */
+.panel--admin {
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+}
+
+.painel__admin-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: start;
+}
+
+.equipe-admin {
+  display: grid;
+  gap: 0.6rem;
+  max-height: 34rem;
+  overflow-y: auto;
+}
+
+.mecanico-admin {
+  padding: 0.85rem 0.95rem;
+  background: #111114;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-strong);
+}
+
+.mecanico-admin__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.mecanico-admin__id {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.mecanico-admin__id strong {
+  font-size: 0.9rem;
+}
+
+.mecanico-admin__id span {
+  font-size: 0.72rem;
+  color: var(--muted);
+  word-break: break-word;
+}
+
+.mecanico-admin__eu {
+  padding: 0.05rem 0.3rem;
+  background: rgba(225, 20, 28, 0.18);
+  color: var(--red-bright);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mecanico-admin__tags {
+  display: flex;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.mecanico-admin__tag {
+  padding: 0.15rem 0.4rem;
+  border: 1px solid var(--line-strong);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+
+.mecanico-admin__tag--off {
+  border-color: rgba(225, 20, 28, 0.4);
+  color: #ff9a9e;
+}
+
+.mecanico-admin__stats {
+  margin-top: 0.5rem;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.mecanico-admin__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+
+.mecanico-admin__btn {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--bone);
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mecanico-admin__btn:hover {
+  border-color: var(--bone);
+}
+
+.mecanico-admin__btn.is-on {
+  border-color: rgba(61, 220, 132, 0.45);
+  color: #8fe3b0;
+}
+
+.mecanico-admin__btn--danger {
+  border-color: rgba(225, 20, 28, 0.35);
+  color: #ff9a9e;
+}
+
+.mecanico-admin__btn--danger:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.mecanico-admin__btn--red {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+}
+
+.mecanico-admin__btn--red:hover {
+  background: var(--red-bright);
+  border-color: var(--red-bright);
+}
+
+#ok-equipe-admin {
+  margin-bottom: 1rem;
+}
+
+.mecanico-edit {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 0.75rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.mecanico-edit__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
+
+.mecanico-edit .field > span {
+  font-size: 0.58rem;
+}
+
+.mecanico-edit .field input {
+  padding: 0.45rem 0.55rem;
+  font-size: 0.8rem;
+}
+
+.mecanico-edit__hint {
+  font-size: 0.68rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.mecanico-edit__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.painel__foot {
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.72rem;
+  color: rgba(237, 231, 222, 0.38);
+}
+
+@media (max-width: 1024px) {
+  .painel__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .painel__admin-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .painel-pedidos,
+  .equipe-admin {
+    max-height: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .painel-bar__link,
+  .painel-bar__usuario {
+    display: none;
+  }
+
+  .perfil__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel__head--row {
+    flex-direction: column;
+  }
+}

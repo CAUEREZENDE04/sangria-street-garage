@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Painel da equipe — Sangria Street Garage</title>
+    <meta name="theme-color" content="#08080A" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Permanent+Marker&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="painel-body">
+    <header class="painel-bar">
+      <div class="wrap painel-bar__inner">
+        <a class="brand" href="/" aria-label="Sangria Street Garage — voltar ao site">
+          <img class="brand__mark" src="/images/sangria-logo.webp" alt="" width="512" height="512" />
+          <span class="brand__text">
+            <strong>Sangria</strong>
+            <span>Street Garage</span>
+          </span>
+        </a>
+
+        <div class="painel-bar__actions">
+          <span class="painel-bar__usuario" data-usuario-topo hidden></span>
+          <a class="painel-bar__link" href="/">Voltar ao site</a>
+          <button class="btn btn--line painel-bar__sair" type="button" data-sair hidden>Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="painel">
+      <!-- Login -->
+      <section class="painel__login" id="painel-login" aria-labelledby="login-titulo">
+        <p class="eyebrow">Área da equipe</p>
+        <h1 id="login-titulo">Painel dos mecânicos</h1>
+        <p class="painel__lead">
+          Entre com o login e a senha que o admin da oficina cadastrou para você. É por aqui que os
+          pedidos são aceitos e os designs vão para a galeria do site.
+        </p>
+
+        <form class="painel__form" id="form-login" novalidate>
+          <label class="field">
+            <span>Login</span>
+            <input
+              type="text"
+              name="login"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              required
+              placeholder="seu.login"
+            />
+          </label>
+          <label class="field">
+            <span>Senha</span>
+            <input
+              type="password"
+              name="senha"
+              autocomplete="current-password"
+              required
+              placeholder="••••••••"
+            />
+          </label>
+          <p class="form__erro" id="erro-login" role="alert" hidden></p>
+          <button class="btn btn--red" type="submit">Entrar no painel</button>
+        </form>
+
+        <p class="painel__hint">
+          Acesso de demonstração: <code>admin</code> / <code>sangria2004</code>. Cada mecânico recebe
+          o próprio login do admin — não existe cadastro aberto pelo site.
+        </p>
+      </section>
+
+      <!-- Painel autenticado -->
+      <section class="painel__app" id="painel-app" hidden aria-labelledby="painel-titulo">
+        <header class="painel__head">
+          <p class="eyebrow">Bem-vindo de volta</p>
+          <h1 id="painel-titulo">E aí, <span data-usuario-nome>mecânico</span>.</h1>
+          <p class="painel__lead">
+            Aceite os pedidos que chegaram pelo site, acompanhe o que já é seu e publique os designs
+            do carro que acabou de sair do box.
+          </p>
+        </header>
+
+        <section class="perfil" aria-labelledby="perfil-titulo">
+          <div class="perfil__top">
+            <div>
+              <h2 id="perfil-titulo">Meu perfil</h2>
+              <p class="perfil__funcao" data-usuario-funcao></p>
+            </div>
+            <div class="perfil__presenca">
+              <span class="perfil__presenca-label">Aparecer no site</span>
+              <button class="perfil__toggle" type="button" data-disponibilidade aria-pressed="false">
+                <span class="perfil__toggle-dot"></span>
+                <span data-disponibilidade-texto>Disponível</span>
+              </button>
+            </div>
+          </div>
+
+          <dl class="perfil__stats">
+            <div>
+              <dt>Aceitos</dt>
+              <dd data-stat-aceitos>0</dd>
+            </div>
+            <div>
+              <dt>Em andamento</dt>
+              <dd data-stat-andamento>0</dd>
+            </div>
+            <div>
+              <dt>Finalizados</dt>
+              <dd data-stat-concluidos>0</dd>
+            </div>
+          </dl>
+
+          <div class="perfil__recentes">
+            <h3>Últimos atendimentos</h3>
+            <ul id="perfil-recentes" aria-live="polite">
+              <li class="perfil__vazio">Nenhum atendimento aceito ainda.</li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="painel__grid">
+          <section class="panel" aria-labelledby="publicar-titulo">
+            <header class="panel__head">
+              <h2 id="publicar-titulo">Publicar design</h2>
+              <p>A foto entra no carrossel do site na hora, assinada com o seu nome.</p>
+            </header>
+
+            <form class="form" id="form-design-painel" novalidate>
+              <label class="field">
+                <span>Modelo do veículo</span>
+                <input type="text" name="veiculo" maxlength="80" required placeholder="Ex.: Civic SI 2021" />
+              </label>
+              <label class="field">
+                <span>Título do design</span>
+                <input type="text" name="titulo" maxlength="90" required placeholder="Ex.: Sangria clássica" />
+              </label>
+              <label class="field">
+                <span>Descrição <em>(opcional)</em></span>
+                <textarea name="descricao" rows="3" maxlength="400" placeholder="Envelopamento, adesivo, pintura, detalhes..."></textarea>
+              </label>
+
+              <label class="upload">
+                <input type="file" name="foto" accept="image/jpeg,image/png,image/webp" data-upload />
+                <span class="upload__box">
+                  <svg aria-hidden="true"><use href="#raio" /></svg>
+                  <span>
+                    <strong data-upload-nome>Anexar foto do design</strong>
+                    <small>JPG, PNG ou WebP até 6 MB</small>
+                  </span>
+                </span>
+              </label>
+
+              <p class="form__erro" id="erro-design-painel" role="alert" hidden></p>
+              <p class="form__ok" id="ok-design-painel" role="status" hidden></p>
+
+              <div class="form__foot">
+                <button class="btn btn--red" type="submit">Publicar na galeria</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel" aria-labelledby="pedidos-titulo">
+            <header class="panel__head panel__head--row">
+              <div>
+                <h2 id="pedidos-titulo">Pedidos recebidos</h2>
+                <p>Aceite o pedido para ficar responsável por ele. Contato completo só aqui.</p>
+              </div>
+              <button class="panel__refresh" type="button" data-atualizar>Atualizar</button>
+            </header>
+
+            <div class="painel-pedidos" id="painel-pedidos" aria-live="polite">
+              <p class="orders__vazio">Carregando…</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Só o admin vê: cadastro de mecânicos -->
+        <section class="panel panel--admin" id="painel-admin" aria-labelledby="admin-titulo" hidden>
+          <header class="panel__head">
+            <h2 id="admin-titulo">Mecânicos cadastrados</h2>
+            <p>
+              Cadastro manual, só pelo admin. Aqui você também redefine a senha de quem esqueceu e
+              ajusta telefone e função de qualquer mecânico. O telefone é o que aparece no site
+              quando ele está disponível.
+            </p>
+          </header>
+
+          <p class="form__ok" id="ok-equipe-admin" role="status" hidden></p>
+
+          <div class="painel__admin-grid">
+            <form class="form" id="form-mecanico" novalidate>
+              <label class="field">
+                <span>Nome do mecânico</span>
+                <input type="text" name="nome" maxlength="80" required placeholder="Ex.: Nando Sangria" />
+              </label>
+              <div class="form__grid">
+                <label class="field">
+                  <span>Login de acesso</span>
+                  <input
+                    type="text"
+                    name="login"
+                    maxlength="24"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    required
+                    placeholder="Ex.: nando"
+                  />
+                </label>
+                <label class="field">
+                  <span>Senha inicial</span>
+                  <input
+                    type="password"
+                    name="senha"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required
+                    placeholder="mín. 6 caracteres"
+                  />
+                </label>
+                <label class="field">
+                  <span>Telefone</span>
+                  <input type="tel" name="telefone" maxlength="30" required placeholder="(11) 90000-0000" />
+                </label>
+                <label class="field">
+                  <span>Função <em>(opcional)</em></span>
+                  <input type="text" name="funcao" maxlength="60" placeholder="Ex.: Motor e preparação" />
+                </label>
+              </div>
+
+              <p class="form__erro" id="erro-mecanico" role="alert" hidden></p>
+              <p class="form__ok" id="ok-mecanico" role="status" hidden></p>
+
+              <div class="form__foot">
+                <button class="btn btn--red" type="submit">Cadastrar mecânico</button>
+              </div>
+            </form>
+
+            <div class="equipe-admin" id="equipe-admin" aria-live="polite">
+              <p class="orders__vazio">Carregando…</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel--galeria" aria-labelledby="galeria-titulo">
+          <header class="panel__head">
+            <h2 id="galeria-titulo">Designs publicados</h2>
+            <p>O que já está no site. O admin remove qualquer um; o mecânico remove os seus.</p>
+          </header>
+          <div class="painel-galeria" id="painel-galeria" aria-live="polite">
+            <p class="orders__vazio">Carregando…</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="painel__foot">
+      <div class="wrap">Sangria Street Garage · painel interno da equipe</div>
+    </footer>
+
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="raio" viewBox="0 0 24 24">
+          <path d="M13.5 2.5L5 13.6h5.4L9.8 21.5 19 10.1h-5.6z" fill="currentColor" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <script type="module" src="/src/painel.js"></script>
+  </body>
+</html>
