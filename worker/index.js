@@ -80,6 +80,14 @@ const json = (body, status = 200, headers = {}) =>
 
 const text = (body, status = 200) => new Response(body, { status })
 
+// Telefone no padrão curto da oficina: 6 dígitos, exibidos como 000-111.
+function normalizarTelefone(valor) {
+  const digitos = String(valor ?? '').replace(/\D+/g, '')
+  return digitos.length === 6 ? `${digitos.slice(0, 3)}-${digitos.slice(3)}` : ''
+}
+
+const TELEFONE_PADRAO = '000-111'
+
 function campo(form, nome, rotulo, { min = 2, max = 160, obrigatorio = true } = {}) {
   const raw = form.get(nome)
   const value = typeof raw === 'string' ? raw.trim().replace(/\s+/g, ' ') : ''
@@ -142,7 +150,7 @@ async function ensureSchema(env) {
             String(env.ADMIN_NOME || 'Admin da oficina'),
             loginAdmin,
             await hashPassword(senhaAdmin),
-            String(env.OFICINA_TELEFONE || '(11) 3672-4480'),
+            normalizarTelefone(env.OFICINA_TELEFONE) || TELEFONE_PADRAO,
             'Dono da oficina',
             new Date().toISOString(),
           )
@@ -708,8 +716,10 @@ async function handleApi(request, env, url) {
           valores.push(corpo.disponivel ? 1 : 0)
         }
         if (typeof corpo.telefone === 'string' && corpo.telefone.trim()) {
+          const telefone = normalizarTelefone(corpo.telefone)
+          if (!telefone) throw new HttpError(400, 'Use o telefone no formato 000-111 (6 dígitos).')
           sets.push('telefone = ?')
-          valores.push(corpo.telefone.trim().slice(0, 30))
+          valores.push(telefone)
         }
         if (typeof corpo.funcao === 'string') {
           sets.push('funcao = ?')
@@ -739,7 +749,10 @@ async function handleApi(request, env, url) {
         if (!form) throw new HttpError(400, 'Não foi possível ler o formulário.')
 
         const nome = campo(form, 'nome', 'Nome', { min: 3, max: 80 })
-        const telefone = campo(form, 'telefone', 'Telefone', { min: 8, max: 30 })
+        const telefone = normalizarTelefone(form.get('telefone'))
+        if (!telefone) {
+          throw new HttpError(400, 'Use o telefone no formato 000-111 (6 dígitos).')
+        }
         const funcaoRaw = form.get('funcao')
         const funcao = typeof funcaoRaw === 'string' ? funcaoRaw.trim().slice(0, 60) : ''
         const login = String(form.get('login') || '').trim().toLowerCase()
@@ -780,8 +793,10 @@ async function handleApi(request, env, url) {
           const valores = []
 
           if (typeof corpo.telefone === 'string' && corpo.telefone.trim()) {
+            const telefone = normalizarTelefone(corpo.telefone)
+            if (!telefone) throw new HttpError(400, 'Use o telefone no formato 000-111 (6 dígitos).')
             sets.push('telefone = ?')
-            valores.push(corpo.telefone.trim().slice(0, 30))
+            valores.push(telefone)
           }
           if (typeof corpo.funcao === 'string') {
             sets.push('funcao = ?')

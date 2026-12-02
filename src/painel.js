@@ -607,7 +607,15 @@ const linhaMecanico = (mecanico) => {
       <div class="mecanico-edit__grid">
         <label class="field">
           <span>Telefone</span>
-          <input type="tel" name="telefone" maxlength="30" required value="${esc(mecanico.telefone)}" />
+          <input
+            type="tel"
+            name="telefone"
+            maxlength="7"
+            inputmode="numeric"
+            required
+            value="${esc(mecanico.telefone)}"
+            placeholder="000-111"
+          />
         </label>
         <label class="field">
           <span>Função</span>
@@ -783,12 +791,13 @@ listaEquipeAdmin.addEventListener('submit', async (event) => {
     }
     patch = { senha }
   } else {
-    const telefone = String(dados.get('telefone') || '').trim()
-    if (telefone.length < 8) {
-      erro.textContent = 'Digite o telefone com DDD.'
+    const digitos = String(dados.get('telefone') || '').replace(/\D+/g, '')
+    if (digitos.length !== 6) {
+      erro.textContent = 'Use o telefone no formato 000-111 (6 dígitos).'
       erro.hidden = false
       return
     }
+    const telefone = `${digitos.slice(0, 3)}-${digitos.slice(3)}`
     patch = { telefone, funcao: String(dados.get('funcao') || '').trim() }
   }
 

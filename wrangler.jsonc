@@ -26,6 +26,6 @@
   // (ADMIN_LOGIN, ADMIN_SENHA, SESSION_SECRET) ou um .dev.vars local.
   "vars": {
     "ADMIN_NOME": "Nando Sangria",
-    "OFICINA_TELEFONE": "(11) 3672-4480"
+    "OFICINA_TELEFONE": "000-111"
   }
 }
